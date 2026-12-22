@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Troca ou Venda – Lustoza Store</title>
+<title>Troca e venda de iPhone usado em Salvador | Lustoza Store</title>
+<meta name="description" content="Troque ou venda seu iPhone usado em Salvador, Lauro de Freitas e Feira de Santana. Responda algumas perguntas e receba a avaliação no WhatsApp.">
+<link rel="canonical" href="https://lustozastore.com.br/troca/">
+<meta property="og:title" content="Troca e venda de iPhone usado em Salvador"><meta property="og:description" content="Troque ou venda seu iPhone usado em Salvador, Lauro de Freitas e Feira de Santana. Responda algumas perguntas e receba a avaliação no WhatsApp."><meta property="og:url" content="https://lustozastore.com.br/troca/"><meta property="og:image" content="https://lustozastore.com.br/logo.jpg">
 <style>
 :root{--ac:#d4a017;--bg:#0c0c0c;--tx:#f1ece2;--mut:#9b958a;--card:#181816;--ln:#2e2b25}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -13,8 +16,9 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-
 .bar{height:6px;background:var(--ln);border-radius:9px;margin:12px 0 4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
 .stp{font-size:12px;color:var(--mut)}
-h1{font-size:24px;line-height:1.15;margin:20px 0 4px;letter-spacing:-.5px}
-h1 em{color:var(--ac);font-style:normal}
+h1.pt{font-size:14px;font-weight:600;color:var(--mut);text-align:center;margin:4px 0 0;letter-spacing:0}
+h2{font-size:24px;line-height:1.15;margin:20px 0 4px;letter-spacing:-.5px}
+h2 em{color:var(--ac);font-style:normal}
 p.sub{color:var(--mut);margin:0 0 8px;font-size:14px}
 .grid{display:grid;gap:10px;margin-top:14px}
 .opt{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:14px;font-size:15px;font-weight:600;text-align:left;cursor:pointer;color:var(--tx);width:100%;font-family:inherit}
@@ -41,6 +45,7 @@ input[type=text]:focus{outline:none;border-color:var(--ac)}
 <body>
 <div class="app">
   <div class="brand"><img src="crown.png" alt="" style="display:block;margin:0 auto 6px;width:84px;height:auto">Lustoza <b>Store</b></div>
+  <h1 class="pt">Troque ou venda seu iPhone usado</h1>
   <div id="prog"></div>
   <div id="view"></div>
 </div>
@@ -118,18 +123,18 @@ function render(){
  var P=pages(),n=P.length+2,h="";
  $("prog").innerHTML=S.step<0?"":'<div class="bar"><i style="width:'+((S.step+1)/(P.length+1)*100)+'%"></i></div><div class="stp">Etapa '+(S.step+1)+' de '+(P.length+1)+'</div>';
  if(S.step<0){
-  h='<h1>O que você quer <em>fazer</em>?</h1><p class="sub">Responda tocando nas opções. Leva poucos minutos.</p><div class="grid">'
+  h='<h2>O que você quer <em>fazer</em>?</h2><p class="sub">Responda tocando nas opções. Leva poucos minutos.</p><div class="grid">'
    +'<button class="opt '+(S.obj==="trocar"?"on":"")+'" onclick="S.obj=\'trocar\';render()">🔄 Trocar meu iPhone<small>Usar o meu como parte do pagamento do novo</small></button>'
    +'<button class="opt '+(S.obj==="vender"?"on":"")+'" onclick="S.obj=\'vender\';render()">💰 Vender meu iPhone<small>Receber o valor pelo meu aparelho</small></button></div>'
    +'<div class="box">São várias perguntas, mas servem para termos segurança na negociação.</div>';
  }else if(S.step<P.length){
-  var p=P[S.step];h='<h1>'+p.t+'</h1>';
+  var p=P[S.step];h='<h2>'+p.t+'</h2>';
   p.q.forEach(function(q){if(!vis(q))return;
    h+='<div class="lbl">'+q.l+(q.s?' <span>'+q.s+'</span>':'')+'</div>';
    if(q.y==="t")h+='<input type="text" value="'+esc(S[q.k]||"")+'" placeholder="'+esc(q.ph||"")+'" oninput="S[\''+q.k+'\']=this.value;upd()">';
    else h+='<div class="chips">'+q.o.map(function(o,i){var on=q.y==="s"?S[q.k]===o:(S[q.k]||[]).indexOf(o)>-1;return '<button class="chip '+(on?"on":"")+'" onclick="pick(\''+q.k+'\','+i+',\''+q.y+'\')">'+esc(o)+'</button>'}).join("")+'</div>'});
  }else{
-  h='<h1>Tudo <em>pronto</em>!</h1><p class="sub">Confira e toque em enviar. O WhatsApp abre com tudo preenchido.</p><div class="sum">'+esc(msg())+'</div>'
+  h='<h2>Tudo <em>pronto</em>!</h2><p class="sub">Confira e toque em enviar. O WhatsApp abre com tudo preenchido.</p><div class="sum">'+esc(msg())+'</div>'
    +'<div class="box">📸 Depois de enviar, mande <b>fotos ou um vídeo</b> do aparelho (frente, fundo e laterais) na conversa.</div>'
    +'<p class="note">Em caso de informação falsa identificada no ato da venda, a avaliação será alterada. O valor está condicionado à veracidade das informações prestadas e à conferência técnica do aparelho.</p>';
  }
