@@ -39,6 +39,7 @@ input[type=text]:focus{outline:none;border-color:var(--ac)}
 .btn.wa{background:#1fb855;color:#fff}
 .sum{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;margin-top:14px}
 .box{background:#2a2214;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin-top:14px}
+.info{margin-top:36px;border-top:1px solid var(--ln);padding-top:8px;font-size:15px;line-height:1.6}.info h2{font-size:20px}.info h3{font-size:16px;margin:20px 0 4px}.info p{margin:6px 0}.info ol{padding-left:20px;margin:6px 0}.info a{color:var(--ac)}
 .note{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.5}
 </style>
 <!-- Meta Pixel Lustoza Store --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1177668371441713');fbq('track','PageView');</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177668371441713&ev=PageView&noscript=1"/></noscript></head>
@@ -48,6 +49,19 @@ input[type=text]:focus{outline:none;border-color:var(--ac)}
   <h1 class="pt">Troque ou venda seu iPhone usado</h1>
   <div id="prog"></div>
   <div id="view"></div>
+  <section id="info" class="info">
+    <h2>Vender ou dar o iPhone usado de entrada em <em>Salvador</em></h2>
+    <p>A Lustoza Store avalia o seu iPhone usado online. Você pode vender o aparelho ou usar o valor como entrada em outro iPhone, lacrado ou seminovo. Atendemos Salvador, Lauro de Freitas e Feira de Santana.</p>
+    <h3>Como funciona</h3>
+    <ol><li>Toque em trocar ou vender e responda às perguntas sobre o aparelho.</li><li>Envie as respostas pelo WhatsApp, com fotos ou um vídeo.</li><li>A loja avalia e responde na conversa.</li><li>O valor é confirmado depois da conferência técnica do aparelho.</li></ol>
+    <h3>O que muda o valor</h3>
+    <p>Modelo, memória, saúde da bateria, estado da tela e da carcaça, peças trocadas, caixa e acessórios. Veja <a href="/duvidas/quanto-vale-meu-iphone-usado/">como é feita a avaliação do iPhone usado</a>.</p>
+    <h3>Perguntas frequentes</h3>
+    <p><b>Quais modelos posso oferecer?</b> A lista vai do iPhone 11 ao iPhone 17 Pro Max. Se o seu for outro, escolha "Outro modelo".</p>
+    <p><b>iPhone com tela trincada entra na avaliação?</b> Entra. Marque o defeito nas respostas, porque ele muda o valor.</p>
+    <p><b>Posso dar meu iPhone de entrada em um seminovo?</b> Pode. O seminovo da loja tem 90 dias de garantia e o lacrado tem 1 ano. Veja <a href="/duvidas/garantia-iphone-seminovo-e-lacrado/">como funciona a garantia</a>.</p>
+    <p><b>Preciso ir até uma loja?</b> Não. A avaliação é online e a Lustoza Store trabalha só com entrega.</p>
+  </section>
 </div>
 <div class="foot"><div class="in" id="foot"></div></div>
 <script>
@@ -138,7 +152,7 @@ function render(){
    +'<div class="box">📸 Depois de enviar, mande <b>fotos ou um vídeo</b> do aparelho (frente, fundo e laterais) na conversa.</div>'
    +'<p class="note">Em caso de informação falsa identificada no ato da venda, a avaliação será alterada. O valor está condicionado à veracidade das informações prestadas e à conferência técnica do aparelho.</p>';
  }
- $("view").innerHTML=h;
+ $("view").innerHTML=h;$("info").hidden=S.step>=0;
  var f="";if(S.step>=0)f+='<button class="btn sec" onclick="S.step--;render();scrollTo(0,0)">←</button>';
  if(S.step>=P.length)f+='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WHATS+'?text='+encodeURIComponent(msg())+'">Enviar no WhatsApp</a>';
  else f+='<button class="btn" id="nx" '+(done()?"":"disabled")+' onclick="S.step++;render();scrollTo(0,0)">'+nxl()+'</button>';
